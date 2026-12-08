@@ -45,7 +45,7 @@ Los Altos, CA → Los Angeles, CA
 I built a Mandarin learning website that's now part of my school's curriculum and ran a STEM camp for three years. The rest of my work, like the robots, prints, and repairs, is mostly me learning by building things.
 
 EDTECH, PRODUCT DESIGN, PHYSICAL BUILDS, ROBOTICS, PHOTOGRAPHY, AND REPAIR.  
-LOS ANGELES, CA · USC IOVINE + YOUNG ACADEMY, CLASS OF 2030 · OPEN TO INTERNSHIPS
+LOS ANGELES, CA · USC IOVINE + YOUNG ACADEMY, CLASS OF 2030
 
 ### Selected work / 001 to 008
 
@@ -560,7 +560,6 @@ Williams Whirlwind, January 1990. My dad brought this machine home but it was co
 
 | | |
 | --- | --- |
-| STATUS | OPEN TO INTERNSHIPS |
 | FROM | LOS ALTOS, CA |
 | BASED | LOS ANGELES, CA |
 | BEFORE | MOUNTAIN VIEW HIGH SCHOOL |
