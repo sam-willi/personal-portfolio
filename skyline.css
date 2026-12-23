@@ -1,0 +1,70 @@
+/* SKYLINE STUDY ONLY: the whole site as one night drive */
+body,.wall{background:#111010!important}
+.skyline{position:absolute;z-index:0;left:0;width:100%;bottom:14.5vw;aspect-ratio:1922/818;pointer-events:none;background:url(skyline.jpg) 50% 50%/cover no-repeat;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 82%,transparent 100%)}
+.skyline::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,16,16,.86) 0,rgba(17,16,16,.8) 30%,rgba(17,16,16,0) 47%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 50%,#000 66%);mask-image:linear-gradient(180deg,transparent 50%,#000 66%)}
+#top{z-index:1}
+#top .hero-star,#top .cs-a,#top .cs-b,#top .starwrap[style*="top: 63%"],#top .starwrap[style*="top: 35%"]{display:none}
+.starwrap{filter:none!important}
+#top .ascii-star{opacity:1!important;animation:none!important}
+/* second hero ASCII star moves off the towers into clear sky */
+#top .ascii-star[style*="56.6vw"]{left:84vw!important;top:3%!important}
+.ascii-star{text-shadow:none!important}
+
+/* light trails replace the plain rules */
+.wlist{border-top:0!important}
+.wrow{position:relative}
+.wrow a,.wrow a:hover{color:#EDE9E1!important;border-bottom:0!important}
+.wrow::before,.wrow::after,.trail{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none}
+.wrow::before{top:0;background:linear-gradient(90deg,rgba(255,226,182,.5),rgba(255,226,182,.16) 55%,rgba(255,226,182,.05))}
+.wrow::after{top:3px;background:linear-gradient(90deg,rgba(226,84,52,.05),rgba(226,84,52,.2) 45%,rgba(226,84,52,.55))}
+/* hover: headlights pass once, title warms like it was lit */
+.wrow>a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:3px;opacity:0;transform:scaleX(0);transform-origin:0 50%;
+ background:linear-gradient(90deg,rgba(255,226,182,0),rgba(255,226,182,.75) 60%,#FFF6E6);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.wrow:hover>a::before,.wrow:focus-within>a::before{opacity:1;transform:none}
+.wrow:hover .wtitle,.wrow:focus-within .wtitle{color:#FFDDB0!important}
+.wlist:hover .wrow:not(:hover),.wlist:focus-within .wrow:not(:focus-within){opacity:.38;filter:none}
+.rule{border-top-color:rgba(255,226,182,.28)!important}
+
+/* the city again, in her ASCII */
+.city{position:relative!important;z-index:1;display:block;width:100%;overflow:hidden;font-size:1.112vw;margin-top:-4vw;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.city .a{color:#4a3a2c}.city .b{color:#8f6a45}.city .c{color:#d79a5c}.city .d{color:#ffe2b6}.city .t{color:#6fa99c}
+#about{padding-top:clamp(40px,4vw,64px)!important}
+
+/* ending: back down on the freeway */
+#contact>.dark{background:#111010!important}
+#contact>.dark::before,.next.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(skyline.jpg) 22% 100%/150% auto no-repeat;opacity:.9;
+ -webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 55%);mask-image:linear-gradient(180deg,transparent 4%,#000 55%)}
+#contact>.dark::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(17,16,16,0) 30%,rgba(17,16,16,.5))}
+#contact-h{color:#EDE9E1!important;z-index:2!important}
+#contact>.dark .starwrap{display:none}
+
+/* project pages: the same city, out of focus, behind the title */
+.bokeh{position:absolute;inset:-40px;z-index:0;pointer-events:none;background:url(skyline.jpg) 74% 42%/190% auto no-repeat;filter:blur(15px) saturate(1.05);opacity:.5;
+ -webkit-mask-image:linear-gradient(180deg,transparent 6%,#000 45%,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,transparent 6%,#000 45%,#000 62%,transparent 96%)}
+.flank{z-index:1}
+.cs-col p,.lede,.cs-col h3{color:#D9D4CA!important}
+.cs-col h3,.cs-h,.lede{color:#EDE9E1!important}
+.cs-h .n{color:#A8937A!important}.cs-h .ln{background:linear-gradient(90deg,rgba(255,226,182,.7),rgba(226,84,52,.7))!important}
+.pf figcaption{color:#A8A398!important}
+.next.dark::before{background-position:30% 100%;opacity:.55}
+.next.dark .starwrap{display:none}
+.next .big{z-index:1}
+a.tag:hover{background:#EDE9E1!important;color:#111010!important}
+a:hover{color:#FFDDB0}
+@media (max-width:820px){
+ .skyline{height:min(62%,118vw);aspect-ratio:auto;bottom:21vw;background-position:69% 50%}
+ .skyline::after{background:rgba(17,16,16,.78);-webkit-mask-image:linear-gradient(180deg,transparent 78%,#000 94%);mask-image:linear-gradient(180deg,transparent 78%,#000 94%)}
+ .city{font-size:2.3vw;margin-top:-60px}.city .arow{margin-left:-70vw}
+ .bokeh{background-size:auto 130%}
+ #contact>.dark::before,.next.dark::before{background-size:auto 150%}
+}
+@media (prefers-reduced-motion:reduce){.wrow>a::before{transition:none}}
+/* keep the ASCII star in open sky, right of the tower */
+@media (min-width:821px){#work+.seam .ascii{font-size:1.35vw!important;top:-17.5vw!important;right:2vw!important}}
+/* black pills need an edge on a black page */
+section[aria-label="Contact"] a.tag[href*="linkedin"]{background:#2B2825!important}
+/* clearer points of light behind project titles, less brown haze */
+.bokeh{filter:blur(6px) contrast(1.35) brightness(.95);opacity:.42}

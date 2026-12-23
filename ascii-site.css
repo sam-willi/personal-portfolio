@@ -1,0 +1,62 @@
+/* WHOLE-SITE ASCII STUDY ONLY. Scenes are drawn by ascii-site.js; nothing here reacts to the cursor's position. */
+.skyline{background-image:none!important}
+.skyline canvas,.scene canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+#top .ascii-star,#top .starwrap{display:none!important}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bokeh{display:none}
+/* project titles keep a calm, dark area behind them */
+.scene.title{-webkit-mask-image:linear-gradient(180deg,transparent 40%,#000 66%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 40%,#000 66%,#000 92%,transparent 100%)}
+.scene.title::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 30% at 50% 50%,rgba(17,16,16,.92) 40%,rgba(17,16,16,0) 100%)}
+/* homepage rows: an ASCII car's worth of light goes by, once */
+.wrow a{position:relative;overflow:visible}
+.wrow>a::after{content:"..::--==++**##@";position:absolute;left:0;top:-.72em;font:800 13px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:0;white-space:pre;opacity:0;pointer-events:none;
+ color:transparent;background:linear-gradient(90deg,rgba(226,84,52,.2),#E2703F 45%,#FFF6E6);-webkit-background-clip:text;background-clip:text}
+.wrow:hover>a::after,.wrow:focus-within>a::after{animation:drive 1.15s cubic-bezier(.35,.05,.3,1) 1 both}
+@keyframes drive{0%{transform:translateX(-9em);opacity:0}12%{opacity:1}86%{opacity:1}100%{transform:translateX(calc(100vw - 9em - var(--pad)*2));opacity:0}}
+
+/* contact links: a dialing-out line of characters */
+.contact-row{position:relative}
+.contact-row::after{content:". . . . : : : : + + + + * * * * # # # #";position:absolute;right:0;top:50%;transform:translateY(-50%);font:800 12px/1 'JetBrains Mono',ui-monospace,monospace;white-space:pre;color:#F0C79A;pointer-events:none;
+ opacity:.9;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}
+.contact-row:hover::after,.contact-row:focus-within::after{clip-path:inset(0)}
+@media (max-width:620px){.contact-row::after{display:none}}
+
+/* section numbers: the plain rule becomes a short ramp */
+.cs-h .ln{width:auto!important;height:auto!important;background:none!important;line-height:1}
+.cs-h .ln::before{content:".:-=+*#";font:800 15px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;color:transparent;background:linear-gradient(90deg,rgba(226,84,52,.55),#F0A065,#FFE2B6);-webkit-background-clip:text;background-clip:text}
+
+/* the city above About lights up from the ground as you reach it */
+.city .arow{opacity:0;transition:opacity .5s ease}
+.city.on .arow{opacity:1}
+.city span{transition:opacity 1.2s ease}
+
+/* endings: the photo becomes characters too */
+#contact>.dark::before,.next.dark::before{display:none!important}
+.scene.road{-webkit-mask-image:linear-gradient(180deg,transparent 38%,#000 68%);mask-image:linear-gradient(180deg,transparent 38%,#000 68%)}
+.scene.road::after{content:"";position:absolute;inset:0;background:rgba(17,16,16,.34)}
+.next .scene.road::after{background:linear-gradient(90deg,rgba(17,16,16,.72),rgba(17,16,16,.3))}
+@media (prefers-reduced-motion:reduce){.wrow:hover>a::after{animation:none}.contact-row::after,.city .arow{transition:none}}
+/* .city was an .ascii block; keep its type without the cursor behavior */
+.city{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-weight:800;line-height:1;user-select:none}
+.city span{display:inline-block;width:1ch;height:1em;text-align:center}
+
+.next .scene.road{-webkit-mask-image:linear-gradient(180deg,transparent 3%,#000 50%);mask-image:linear-gradient(180deg,transparent 3%,#000 50%)}
+.scene.title.lissajous-darkroom-prints{-webkit-mask-image:linear-gradient(180deg,transparent 14%,#000 34%,#000 96%,transparent 100%);mask-image:linear-gradient(180deg,transparent 14%,#000 34%,#000 96%,transparent 100%)}
+.scene.title.pinball-restoration,.scene.title.festival-of-lights-floats{opacity:.85}
+.scene.title.about{-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 56%);mask-image:linear-gradient(90deg,transparent 40%,#000 56%)}
+.scene.title.about::after{display:none}
+/* project pages: retire the large solid ASCII stars, keep a small group of fine ones in clear sky */
+.has-project .ascii{display:none!important}
+.scene.sparks{inset:auto;left:70%;top:64px;width:min(22vw,290px);height:150px}
+@media (max-width:820px){.scene.sparks{left:auto;right:18px;top:62px;width:130px;height:74px}
+ .scene.title.about{opacity:.35;-webkit-mask-image:none;mask-image:none}
+ .scene.title::after{background:radial-gradient(ellipse 70% 34% at 50% 40%,rgba(17,16,16,.92) 50%,rgba(17,16,16,0) 100%)}}
+
+/* photo scenes: with the hero to themselves they can come up around the title */
+.scene.title.pinball-restoration,.scene.title.festival-of-lights-floats{opacity:.9;-webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 60%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 22%,#000 60%,#000 92%,transparent 100%)}
+/* breathing room between the star's tail and the Contact heading */
+@media (min-width:821px){#about+.seam .ascii{top:-13.5vw!important}}
+
+/* Lingotile: the current sweeps the whole hero and passes under the title */
+.scene.title.mandarena{-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 34%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 12%,#000 34%,#000 94%,transparent 100%)}
+.version-note{margin:0 0 28px;text-align:center;font-size:14px;color:#A8A398}
