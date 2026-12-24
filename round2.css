@@ -310,3 +310,10 @@ a.site:focus-visible{outline:3px solid #FFE2B6;outline-offset:8px;border-radius:
  .sites li:last-child:nth-child(odd) .d{grid-row:2}
  .sites li:last-child:nth-child(odd) .go{grid-row:3;justify-self:start}
 }
+/* no ASCII on hover anywhere (Sam, Dec 24) */
+.wrow>a::after,.contact-row::after,.sayhi a::after{content:none!important}
+/* the first project follows the name without a gap */
+#work{padding-top:clamp(56px,6vw,96px)!important}
+@media (min-width:821px){#work .wlist{margin-top:0!important}}
+/* this star sat on top of the city's buildings (Dec 24) */
+#work+.seam{display:none}
