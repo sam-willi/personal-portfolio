@@ -219,7 +219,6 @@ section.dark:has(.intro) .starwrap,section.dark:has(.intro) .ascii-star{display:
 .demo{margin-top:56px}
 
 /* homepage: who I am, big featured rows, then the smaller projects on their own wall */
-.pitch{margin:14px 0 0;max-width:46ch;font-size:clamp(16px,1.25vw,19px);line-height:1.42;color:#EDE9E1;text-shadow:0 0 14px #111010,0 0 4px #111010}
 .wrole{max-width:40ch;font-size:17px;line-height:1.45;font-weight:600;color:#F0C79A}
 @media (min-width:821px){
  .wrow.feat a{padding:60px 0}
