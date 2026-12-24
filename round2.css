@@ -280,3 +280,6 @@ section.dark:has(.intro) .starwrap,section.dark:has(.intro) .ascii-star{display:
 .intro p a{text-decoration:underline;text-underline-offset:3px}
 .pol img[src*="TOP_DOWN"]{filter:brightness(1.7) contrast(1.05)}
 @media (max-width:620px){.next.dark .big{white-space:normal!important;font-size:clamp(44px,14.5vw,80px)!important;line-height:.92!important;text-wrap:balance}}
+.blurb p{margin:0 0 18px;max-width:46ch;font-size:clamp(18px,1.45vw,22px);line-height:1.48;letter-spacing:-.012em;color:#EDE9E1}
+.blurb p:last-child{margin-bottom:0}
+.blurb a{text-decoration:underline;text-underline-offset:3px}
