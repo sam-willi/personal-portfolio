@@ -285,3 +285,28 @@ section.dark:has(.intro) .starwrap,section.dark:has(.intro) .ascii-star{display:
 .blurb a{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:561px) and (max-width:820px){.shots.won{flex-wrap:nowrap}.shots.won .p:first-child{flex:1.782 1 0;max-width:none}.shots.won .p:last-child{flex:.827 1 0;max-width:none}}
 @media (max-width:560px){.shots.won .p:last-child img{aspect-ratio:5/4;object-fit:cover;object-position:50% 34%}}
+/* Websites on the homepage */
+.sites{position:relative;z-index:1;padding-top:clamp(90px,9vw,140px)}
+.sites h2{margin:0;font-size:clamp(40px,5vw,78px)}
+.sites ul{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px clamp(24px,3vw,48px)}
+.site{display:block;color:#D9D4CA;text-decoration:none}
+.site img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgba(255,226,182,.16)}
+.site .shot{display:block}
+.site .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.site i{display:block;margin-top:8px;font-style:normal;font-size:14px;line-height:1.4;color:#A8A398}
+.site b{display:block;margin-top:22px;font-size:clamp(26px,2.2vw,34px);line-height:1.1;letter-spacing:-.04em;color:#EDE9E1}
+.site .d{display:block;margin-top:10px;max-width:54ch;font-size:17px;line-height:1.45}
+.site .go{display:inline-block;margin-top:14px;font-size:17px;font-weight:600;color:#FFDDB0;text-decoration:underline;text-underline-offset:4px}
+a.site:focus-visible{outline:3px solid #FFE2B6;outline-offset:8px;border-radius:10px}
+@media (max-width:820px){.sites ul{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:32px}.site .two{gap:10px;margin-top:10px}}
+/* an odd last site runs full width: big picture left, words and small pictures right */
+@media (min-width:821px){
+ .sites li:last-child:nth-child(odd){grid-column:1/-1}
+ .sites li:last-child:nth-child(odd) .site{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:clamp(24px,3vw,48px)}
+ .sites li:last-child:nth-child(odd) .shot{grid-column:1;grid-row:1/5}
+ .sites li:last-child:nth-child(odd) .two{grid-column:2;grid-row:4;align-self:end;margin-top:24px}
+ .sites li:last-child:nth-child(odd) :is(b,.d,.go){grid-column:2}
+ .sites li:last-child:nth-child(odd) b{grid-row:1;margin-top:0}
+ .sites li:last-child:nth-child(odd) .d{grid-row:2}
+ .sites li:last-child:nth-child(odd) .go{grid-row:3;justify-self:start}
+}
