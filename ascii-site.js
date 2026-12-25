@@ -190,5 +190,11 @@
   var city=document.querySelector('.city');if(city){var rows=[].slice.call(city.children),n=rows.length;rows.forEach(function(r,i){r.style.transitionDelay=(n-1-i)*55+'ms'});var lit=[].slice.call(city.querySelectorAll('.c,.d')),seen=false;
    new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(e[0].intersectionRatio>.25)city.classList.add('on')},{threshold:[0,.25]}).observe(city);
    if(!still)setInterval(function(){if(!seen||document.hidden)return;var s=lit[Math.random()*lit.length|0];s.style.opacity=s.style.opacity==='0.25'?'':'0.25'},260)}}
+ // a site preview that moves: plays only while on screen, with its own pause button; stays still if animations are off
+ document.querySelectorAll('video.loop').forEach(function(v){var b=v.closest('li').querySelector('.pause'),on=!still,seen=false;v.muted=true;
+  function sync(){if(on&&seen){var q=v.play();if(q)q.catch(function(){on=false;label()})}else v.pause()}
+  function label(){b.setAttribute('aria-label',on?'Pause animation':'Play animation');b.classList.toggle('off',!on)}
+  b.hidden=false;label();b.addEventListener('click',function(){on=!on;label();sync()});
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()},{threshold:.25}).observe(v)});
  (document.fonts&&document.fonts.load?document.fonts.load('800 12px "JetBrains Mono"'):Promise.resolve()).then(start,start);
 })();

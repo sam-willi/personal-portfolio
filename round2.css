@@ -317,3 +317,31 @@ a.site:focus-visible{outline:3px solid #FFE2B6;outline-offset:8px;border-radius:
 @media (min-width:821px){#work .wlist{margin-top:0!important}}
 /* this star sat on top of the city's buildings (Dec 24) */
 #work+.seam{display:none}
+/* menu: the three kinds of work, then About and Contact. On phones the kinds get their own line */
+.top .kinds{display:flex;gap:2px}
+.top a{white-space:nowrap}
+@media (max-width:640px){
+ .top{flex-wrap:wrap;gap:0 2px}
+ .top .me{margin-right:auto}
+ .top nav{display:contents}
+ .top .kinds{order:3;flex:0 0 100%}
+}
+/* the two-line phone menu needs more room above the About heading and jump targets */
+@media (max-width:640px){
+ section.dark:has(.intro){padding-top:148px!important}
+ html{scroll-padding-top:0}
+ .r2body [id]{scroll-margin-top:136px}
+}
+/* the demo starts near its final height on phones, so jump links land in the right place */
+@media (max-width:640px){.demo iframe{height:max(366px,calc(80vw + 20px))}}
+/* moving preview (Top6ix): same frame as the pictures, pause button in the corner */
+.sites li{position:relative}
+.site video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#000;box-shadow:0 0 0 1px rgba(255,226,182,.16)}
+.pause{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:rgba(17,16,16,.55);cursor:pointer}
+.pause[hidden]{display:none}
+.pause::before{content:"";position:absolute;left:15px;top:15px;width:4px;height:14px;border:solid #EDE9E1;border-width:0 5px;box-sizing:content-box}
+.pause.off::before{left:17px;top:14px;width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #EDE9E1}
+.pause:hover{background:#2A2623}
+.pause:focus-visible{outline:3px solid #FFE2B6;outline-offset:2px}
+/* full-width last card: the pause button stays on the picture, which fills the left half */
+@media (min-width:821px){.sites li:last-child:nth-child(odd) .pause{right:calc(50% + clamp(24px,3vw,48px)/2 + 8px)}}
