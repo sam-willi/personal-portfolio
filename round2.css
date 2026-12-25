@@ -345,3 +345,7 @@ a.site:focus-visible{outline:3px solid #FFE2B6;outline-offset:8px;border-radius:
 .pause:focus-visible{outline:3px solid #FFE2B6;outline-offset:2px}
 /* full-width last card: the pause button stays on the picture, which fills the left half */
 @media (min-width:821px){.sites li:last-child:nth-child(odd) .pause{right:calc(50% + clamp(24px,3vw,48px)/2 + 8px)}}
+/* a moving picture inside a project page */
+.film{position:relative}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:#FBEEDB}
+.film .pause{top:12px;right:12px}
