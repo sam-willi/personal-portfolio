@@ -349,3 +349,15 @@ a.site:focus-visible{outline:3px solid #FFE2B6;outline-offset:8px;border-radius:
 .film{position:relative}
 .film video{display:block;width:100%;height:auto;aspect-ratio:1680/846;object-fit:cover;border-radius:18px;background:#FBEEDB}
 .film .pause{top:12px;right:12px}
+
+/* homepage opening: the name slides up from behind a line, the city lights up (ascii-site.js), then the small text comes in.
+   html.opening is only there for the first few seconds, and never with reduced motion */
+@keyframes rise{from{transform:translateY(112%)}to{transform:none}}
+@keyframes comein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.opening .nl,html.opening .nl>span{display:inline-block}
+html.opening .nl{clip-path:inset(-.3em -1em -.06em)}
+html.opening .nl>span{animation:rise 1s cubic-bezier(.16,.84,.24,1) .1s both}
+html.opening .nl.two>span{animation-delay:.22s}
+html.opening #top>div:first-child{animation:comein .7s ease-out 1.25s both}
+html.opening .hero-wrap .top{animation:comein .7s ease-out 1.45s both}
+html.opening:not(.rolling) :is(.nl>span,#top>div:first-child,.hero-wrap .top){animation-play-state:paused}

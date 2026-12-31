@@ -28,10 +28,21 @@
   [this.a,this.b].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
   var s=this.s=document.createElement('canvas');s.width=C*SX;s.height=R*SY;this.sx=s.getContext('2d',{willReadFrequently:true});
   if(this.o.photo){this.sx.imageSmoothingQuality='high';this.o.photo(this.sx,s.width,s.height,this);var id=this.sx.getImageData(0,0,s.width,s.height),d=this.o.sharp?sharpen(id,this.o.sharp[0],this.o.sharp[1]):id.data;
-   this.cells=match(d,s.width,C,R,!this.o.keyed);paint(this.a.getContext('2d'),this.q,this.cells);var me=this;
+   this.cells=match(d,s.width,C,R,!this.o.keyed);this.run=(this.run||0)+1;this.busy=false;if(this.o.intro&&!this.lit&&document.documentElement.classList.contains('opening'))this.light();else paint(this.a.getContext('2d'),this.q,this.cells);this.lit=true;var me=this;
    this.road=this.o.road?this.cells.filter(function(e){return e.r>R*me.o.road&&e.m>.4&&e.R>120}):[];this.win=this.cells.filter(function(e){return e.m>.34&&e.r<R*(me.o.road||1)&&hash(e.c,e.r+3)<.09})}
   this.frame(performance.now(),true)};
- Scene.prototype.frame=function(now,first){if(!this.q)return;var x=this.b.getContext('2d'),t=now/1000,q=this.q,i,e;x.clearRect(0,0,this.W,this.H);
+ // homepage opening: headlights run down the freeway, then the city switches on a few windows at a time from the street up.
+ // Every character lands exactly where the still picture has it, so the end of this is the normal hero.
+ Scene.prototype.light=function(){var me=this,id=this.run,q=this.q,C=this.C,R=this.R,W=this.W,H=this.H,a=this.a.getContext('2d'),b=this.b.getContext('2d'),t0=0,i=0,live=[],all=this.cells.map(function(e){
+   var y=e.r/R,road=y>.56,t=road?120+Math.pow(1-e.c/C,.85)*950+hash(e.r,3)*170+hash(e.c,e.r)*50:620+(.56-y)/.56*640+hash(e.c>>2,e.r>>1)*720+hash(e.c,e.r)*90;return{e:e,t:t,road:road}}).sort(function(m,n){return m.t-n.t});
+  this.busy=true;
+  function step(now){if(me.run!==id)return;if(!document.documentElement.classList.contains('rolling')){requestAnimationFrame(step);return}
+   t0=t0||now;var t=now-t0,fresh=[];while(i<all.length&&all[i].t<=t){fresh.push(all[i].e);live.push(all[i]);i++}
+   paint(a,q,fresh);b.clearRect(0,0,W,H);b.font='800 '+(q.h*1.14)+'px '+FONT;b.textAlign='center';
+   live=live.filter(function(o){var k=(t-o.t)/(o.road?420:300),e=o.e;if(k>=1)return false;b.globalAlpha=(1-k)*(1-k)*Math.max(e.R,e.G,e.B)/255;b.fillStyle=o.road&&e.R>e.G*1.7?'#FFC9A6':'#FFFBEF';b.fillText(e.ch,(e.c+.5)*q.w,(e.r+.86)*q.h);return true});
+   b.globalAlpha=1;if(i<all.length||live.length)requestAnimationFrame(step);else me.busy=false}
+  requestAnimationFrame(step)};
+ Scene.prototype.frame=function(now,first){if(!this.q||this.busy)return;var x=this.b.getContext('2d'),t=now/1000,q=this.q,i,e;x.clearRect(0,0,this.W,this.H);
   if(this.o.raw){this.o.raw(x,this.W,this.H,still?5:t);return}
   if(this.o.gen){this.sx.globalAlpha=1;this.sx.fillStyle='#000';this.sx.fillRect(0,0,this.s.width,this.s.height);this.o.gen(this.sx,this.s.width,this.s.height,still?2.4:t);if(!this.prev||this.prev.length!==this.C*this.R)this.prev=new Uint8Array(this.C*this.R);paint(x,q,match(this.sx.getImageData(0,0,this.s.width,this.s.height).data,this.s.width,this.C,this.R,false,this.prev));return}
   if(still)return;x.font='800 '+(q.h*1.14)+'px '+FONT;x.textAlign='center';
@@ -177,7 +188,7 @@
  var PHOTO={'pinball-restoration':['content/images/p7-pinball-restoration/PIN_003.jpg',.5,.6]};
  function start(){G=glyphs();
   load('skyline.jpg').then(function(sky){if(!sky)return;
-   var hero=document.querySelector('.skyline');if(hero)new Scene(hero,{img:sky,cell:fine,road:.6,sharp:[.5,1.5],photo:function(x,w,h){cover(sky,innerWidth<=820?.69:.5,.5)(x,w,h)}});
+   var hero=document.querySelector('.skyline');if(hero)new Scene(hero,{img:sky,intro:true,cell:fine,road:.6,sharp:[.5,1.5],photo:function(x,w,h){cover(sky,innerWidth<=820?.69:.5,.5)(x,w,h)}});
    var road=function(px){return function(x,w,h){var s=Math.max(1.5*w/sky.naturalWidth,1.12*h/sky.naturalHeight),vw=w/s,vh=h/s;x.drawImage(sky,(sky.naturalWidth-vw)*px,sky.naturalHeight-vh,vw,vh,0,0,w,h)}};
    var nx=document.querySelector('a.next.dark');if(nx){var sc=new Scene(el(nx,'road'),{img:sky,cell:big,road:.1,sharp:[0,1.2],speed:.7,photo:road(.3)});}});
   var sky2=document.querySelector('section.dark[aria-labelledby="proj-h"]');if(sky2){var sp=el(sky2,'sparks');new Scene(sp,{cell:function(){return 4.4},gen:function(x,w,h,t){[[.17,.66,.27],[.47,.34,.2],[.8,.52,.45]].forEach(function(q,i){var X=q[0]*w,Y=q[1]*h,L=q[2]*h*(.93+.07*Math.sin(t*.5+i*2)),W=Math.max(2.2,L*.085);function pt(a,b,c){var g=x.createLinearGradient(X-a,Y-b,X+a,Y+b);g.addColorStop(0,'rgba(226,96,52,.25)');g.addColorStop(.5,'#FFF1DA');g.addColorStop(1,'rgba(226,96,52,.25)');x.fillStyle=g;x.beginPath();x.moveTo(X-a,Y-b);x.quadraticCurveTo(X,Y,X-c*(b?1:0),Y-c*(a?1:0));x.lineTo(X+a,Y+b);x.quadraticCurveTo(X,Y,X+c*(b?1:0),Y+c*(a?1:0));x.closePath();x.fill()}pt(0,L,W);pt(L*.72,0,W);x.fillStyle='#FFF8EC';x.beginPath();x.arc(X,Y,W*1.05,0,7);x.fill()})}})}
